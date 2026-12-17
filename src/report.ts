@@ -1,5 +1,5 @@
 import type { Proof } from "./batch.js";
-const escape = (s: string) =>
+const escapeHtml = (s: string) =>
 	s
 		.replaceAll("&", "&amp;")
 		.replaceAll("<", "&lt;")
@@ -38,17 +38,17 @@ export function report(proof: Proof) {
 			'"><h2><b>' +
 			r.status +
 			"</b> " +
-			escape(r.path) +
+			escapeHtml(r.path) +
 			"</h2>" +
 			r.viewport +
 			" · " +
 			r.source +
 			" · " +
-			escape(r.error ?? "") +
+			escapeHtml(r.error ?? "") +
 			"<div>Reference " +
-			escape(r.reference ?? "—") +
+			escapeHtml(r.reference ?? "—") +
 			" · Candidate " +
-			escape(r.candidate ?? "—") +
+			escapeHtml(r.candidate ?? "—") +
 			"</div>";
 		for (const mode of ["screen", "full"] as const) {
 			const metric = r[mode];
