@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+*.log
+.env*
+.auth/
+results/
+*.png
+*.csv
+/urls.json

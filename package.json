@@ -1,0 +1,44 @@
+{
+  "name": "@buihoanghai/webdiff",
+  "version": "1.0.0",
+  "description": "Compare website screenshots pixel by pixel with a CLI or MCP",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buihoanghai/webdiff.git"
+  },
+  "bin": {
+    "webdiff": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "lint": "biome lint src test",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "playwright": "1.66.0",
+    "zod": "^4.2.1",
+    "ipaddr.js": "^2.3.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22.18.0",
+    "@biomejs/biome": "^2.3.0"
+  },
+  "mcpName": "io.github.buihoanghai/webdiff",
+  "publishConfig": {
+    "access": "public"
+  }
+}
