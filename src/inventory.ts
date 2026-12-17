@@ -38,12 +38,10 @@ export function checked(s: string, a: Access) {
 export function union(left: string[], right: string[]) {
 	const a = new Set(left),
 		b = new Set(right);
-	return [...new Set([...a, ...b])]
-		.sort()
-		.map((path) => ({
-			path,
-			source: a.has(path) ? (b.has(path) ? "both" : "reference") : "candidate",
-		}));
+	return [...new Set([...a, ...b])].sort().map((path) => ({
+		path,
+		source: a.has(path) ? (b.has(path) ? "both" : "reference") : "candidate",
+	}));
 }
 export async function crawl(
 	a: Access,
