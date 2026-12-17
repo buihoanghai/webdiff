@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { join, dirname } from "node:path";
@@ -15,4 +14,13 @@ if (process.argv[2] === "install-browser") {
 		],
 		{ stdio: "inherit" },
 	);
-} else console.log(chromium.name());
+} else {
+	try {
+		await (await import("./main.js")).main();
+	} catch {
+		console.error(
+			"Invalid input or unavailable target. See --help and check browser installation.",
+		);
+		process.exitCode = 2;
+	}
+}
