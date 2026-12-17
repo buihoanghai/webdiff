@@ -1,3 +1,4 @@
+import { report } from "./report.js";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { session, type Access } from "./browser.js";
@@ -183,6 +184,7 @@ export async function batch(req: Request) {
 		rows,
 	};
 	write("results.json", JSON.stringify(result, null, 2));
+	write("index.html", report(result));
 	return result;
 }
 function optionsForDiscovery({ viewports: _, ...rest }: Options) {
