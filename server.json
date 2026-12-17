@@ -1,0 +1,71 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.buihoanghai/webdiff",
+  "title": "WebDiff",
+  "description": "Capture and compare rendered pages pixel by pixel. Generate private local reports.",
+  "repository": {
+    "url": "https://github.com/buihoanghai/webdiff",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@buihoanghai/webdiff",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "WEBDIFF_REFERENCE_ORIGIN",
+          "description": "Approved target origin",
+          "isSecret": false,
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "WEBDIFF_CANDIDATE_ORIGIN",
+          "description": "Approved target origin",
+          "isSecret": false,
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "WEBDIFF_REFERENCE_TOKEN",
+          "description": "Optional origin-bound Bearer token",
+          "isSecret": true,
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "WEBDIFF_CANDIDATE_TOKEN",
+          "description": "Optional origin-bound Bearer token",
+          "isSecret": true,
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "WEBDIFF_CRAWLER_BIN",
+          "description": "Path to the trusted crawl executable",
+          "isSecret": false,
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "WEBDIFF_OUTPUT_DIR",
+          "description": "Private directory for reports",
+          "isSecret": false,
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
